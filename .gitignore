@@ -1,0 +1,12 @@
+# Alleen de website zelf hoort in de repository.
+# Alles staat standaard uit; hieronder zetten we de site-bestanden weer aan.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/assets/
+!/CNAME
+!/README.md
+
+# macOS
+.DS_Store
