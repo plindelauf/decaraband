@@ -167,8 +167,9 @@
     let dir = 1;
     if (spoolBoost > 0) { speed = TAPE_SPEED * 9; dir = spoolDir; spoolBoost -= dt; }
     // angular velocity = linear speed / radius  → small reel spins faster
-    angleL += dir * (speed / rL) * dt * (180 / Math.PI);
-    angleR += dir * (speed / rR) * dt * (180 / Math.PI);
+    // during play both reels turn counter-clockwise (tape runs left → right along the bottom)
+    angleL -= dir * (speed / rL) * dt * (180 / Math.PI);
+    angleR -= dir * (speed / rR) * dt * (180 / Math.PI);
     spinL.setAttribute('transform', `rotate(${angleL.toFixed(2)})`);
     spinR.setAttribute('transform', `rotate(${angleR.toFixed(2)})`);
 
