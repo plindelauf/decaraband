@@ -403,6 +403,7 @@ h3{font-family:var(--serif);font-size:1.45rem;color:var(--brown)}
   .section{padding:90px 0}
 }
 @media (max-width:560px){
+  .hero-sub{opacity:0}   /* hidden on phones to calm the hero; keeps its space */
   body{font-size:17px}
   .gigs{grid-template-columns:1fr}
   .lineup{--per:2}
