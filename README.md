@@ -8,5 +8,4 @@ One-pager voor De Caraband: zomerse covers vanuit onze vintage caravan.
 
 Lokaal bekijken: `python3 -m http.server 8000` en open http://localhost:8000
 
-Het contactformulier verstuurt via FormSubmit naar decaraband@gmail.com.
-De eerste inzending op de live site triggert een activatiemail op dat adres.
+Contact loopt via een mailto-link naar het band-e-mailadres (het adres wordt in JavaScript samengesteld tegen spam).

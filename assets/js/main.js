@@ -303,36 +303,28 @@
   });
 
   /* =====================================================
-     CONTACT FORM  → FormSubmit (mailt naar decaraband@gmail.com)
+     E-MAIL LINKS
+     The address is put together here instead of sitting in the HTML,
+     which keeps most address-harvesting spam bots away.
      ===================================================== */
-  const form = $('#contactForm');
-  const status = $('#formStatus');
-  const submitBtn = $('#submitBtn');
-  const ENDPOINT = 'https://formsubmit.co/ajax/decaraband@gmail.com';
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (form._honey.value) return; // bot
-    status.className = 'form-status';
-    status.textContent = 'Bezig met versturen…';
-    submitBtn.disabled = true;
-    const data = Object.fromEntries(new FormData(form).entries());
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || 'fout');
-      status.classList.add('ok');
-      status.textContent = 'Top, je aanvraag is verstuurd! We nemen snel contact met je op. 🌞';
-      form.reset();
-    } catch (err) {
-      status.classList.add('err');
-      status.innerHTML = 'Oeps, versturen lukte niet. Mail ons gerust direct via <a href="mailto:decaraband@gmail.com">decaraband@gmail.com</a>.';
-    } finally {
-      submitBtn.disabled = false;
-    }
+  const MAIL_SUBJECT = 'Zomers feestje met De Caraband? 🌞';
+  const MAIL_BODY = [
+    'Hoi Caraband!',
+    '',
+    'We zijn op zoek naar een zomerse band voor ons feest:',
+    '',
+    'Soort feest: ',
+    'Datum: ',
+    'Locatie: ',
+    'Aantal gasten: ',
+    'Verder nog iets dat jullie moeten weten: ',
+    '',
+    'Groetjes,',
+    ''
+  ].join('\n');
+  $$('.js-mail').forEach(a => {
+    const addr = a.dataset.user + '@' + a.dataset.domain;
+    a.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(MAIL_SUBJECT) + '&body=' + encodeURIComponent(MAIL_BODY);
+    if (a.classList.contains('js-mail-text')) a.textContent = addr;
   });
 })();
