@@ -30,7 +30,7 @@
      CASSETTE PLAYER
      ===================================================== */
   const TRACKS = [
-    { title: 'Lonely Boy', orig: 'orig. The Black Keys', src: 'assets/audio/lonely-boy.mp3' },
+    { title: 'Lonely Boy', orig: 'orig. Andrew Gold', src: 'assets/audio/lonely-boy.mp3' },
     { title: 'Waiting On The World To Change', orig: 'orig. John Mayer', src: 'assets/audio/waiting-for-the-world-to-change.mp3' },
     { title: 'Lion In The Morning Sun', orig: 'orig. Will and The People', src: 'assets/audio/lion-in-the-morning-sun.mp3' },
   ];
